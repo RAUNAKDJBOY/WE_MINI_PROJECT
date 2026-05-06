@@ -1,0 +1,29 @@
+{
+  "announcements": [
+    {
+      "_id": "6983c4069be744fd4c8eefa7",
+      "title": "holyday",
+      "content": "nacho bc",
+      "fileUrl": "",
+      "originalFileName": "",
+      "type": "Announcement",
+      "createdBy": "69838fe9558423fd7ba023d9",
+      "createdAt": "2026-02-04T22:11:18.037Z",
+      "updatedAt": "2026-02-04T22:11:18.037Z",
+      "__v": 0
+    },
+    {
+      "_id": "6983c3329be744fd4c8eef9e",
+      "title": "holiday",
+      "content": "nacho bc",
+      "fileUrl": "",
+      "originalFileName": "",
+      "type": "Announcement",
+      "createdBy": "69838fe9558423fd7ba023d9",
+      "createdAt": "2026-02-04T22:07:46.041Z",
+      "updatedAt": "2026-02-04T22:07:46.041Z",
+      "__v": 0
+    }
+  ],
+  "success": true
+}

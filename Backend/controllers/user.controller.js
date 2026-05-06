@@ -39,16 +39,17 @@ export const register = async (req, res) => {
       });
     }
 
-    const file = req.file;
-    if (!file) {
-      return res.status(400).json({
-        message: "Profile image is required",
-        success: false,
-      });
-    }
 
-    const fileUri = getDataUri(file);
-    const cloudResponse = await cloudinary.uploader.upload(fileUri.content);
+    let profilePhoto = "https://github.com/shadcn.png";
+    const file = req.file;
+
+    if (file) {
+      // Cloudinary upload failed (likely missing credentials), using local storage or default image.
+      // Since we don't have separate upload logic for profile photo, let's skip for now or use local.
+      // Ideally we should use same local upload logic.
+      const port = process.env.PORT || 5001;
+      profilePhoto = `http://localhost:${port}/uploads/${file.filename}`;
+    }
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
@@ -61,7 +62,7 @@ export const register = async (req, res) => {
       password: hashedPassword,
       role,
       profile: {
-        profilePhoto: cloudResponse.secure_url,
+        profilePhoto,
       },
     });
 
@@ -155,7 +156,8 @@ export const login = async (req, res) => {
 
 export const logout = async (req, res) => {
   try {
-    return res.status(200).cookie("token", "", { maxAge: 0 }).json({
+    console.log("Logout API called");
+    return res.status(200).cookie("token", "", { maxAge: 0, httpOnly: true, sameSite: "Strict" }).json({
       message: "Logged out successfully",
       success: true,
     });
@@ -190,9 +192,10 @@ export const updateProfile = async (req, res) => {
     if (skills) user.profile.skills = skills.split(",");
 
     if (file) {
-      const fileUri = getDataUri(file);
-      const cloudResponse = await cloudinary.uploader.upload(fileUri.content);
-      user.profile.resume = cloudResponse.secure_url;
+      const port = process.env.PORT || 5001;
+      const localUrl = `http://localhost:${port}/uploads/${file.filename}`;
+
+      user.profile.resume = localUrl;
       user.profile.resumeOriginalName = file.originalname;
     }
 

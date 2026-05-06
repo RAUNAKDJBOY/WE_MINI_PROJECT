@@ -1,4 +1,5 @@
 import { Job } from "../models/job.model.js";
+import { Company } from "../models/company.model.js";
 //Admin job posting
 export const postJob = async (req, res) => {
   try {
@@ -11,7 +12,6 @@ export const postJob = async (req, res) => {
       jobType,
       experience,
       position,
-      companyId,
     } = req.body;
     const userId = req.id;
 
@@ -23,14 +23,25 @@ export const postJob = async (req, res) => {
       !location ||
       !jobType ||
       !experience ||
-      !position ||
-      !companyId
+      !position
     ) {
       return res.status(400).json({
         message: "All fields are required",
         success: false,
       });
     }
+
+    // Default company logic
+    let company = await Company.findOne({ name: "shetty.co" });
+    if (!company) {
+      company = await Company.create({
+        name: "shetty.co",
+        description: "Default Company",
+        userId: userId,
+      });
+    }
+    const companyId = company._id;
+
     const job = await Job.create({
       title,
       description,

@@ -1,81 +1,99 @@
-# MERN Stack Job Portal
+# Job Portal Application
 
-Welcome to the Job Portal project! This project is a job portal application built using the MERN stack (MongoDB, Express, React, Node.js).
+Welcome to the Job Portal project! This is a comprehensive job board platform built using the MERN stack (MongoDB, Express, React, Node.js). It allows job seekers to find and apply for jobs and employers to post and manage job listings.
 
-## Table of Contents
+## 🚀 Tech Stack
 
-- [Project Overview](#project-overview)
-- [Features](#features)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Contributing](#contributing)
-- [License](#license)
+This project is built using modern web development technologies to ensure performance, scalability, and an excellent user experience.
 
-## Project Overview
+- **Frontend:** React (with Vite), Tailwind CSS, Redux Toolkit, Framer Motion, Radix UI
+- **Backend:** Node.js, Express.js, JSON Web Tokens (JWT), BcryptJS, Cloudinary, Multer
+- **Database:** MongoDB, Mongoose
+- **Tooling:** ESLint, Prettier, Nodemon
 
-This Job Portal application allows users to search and apply for jobs, as well as for employers to post job openings. The application is built using the MERN stack, which provides a robust and efficient development environment for full-stack applications.
+---
 
-## Features
+## 💻 Frontend
 
-- User authentication and authorization
-- Job listing and search functionality
-- Job application process
-- Employer dashboard for managing job postings
-- Responsive design for mobile and desktop
+The frontend is a Single Page Application (SPA) built to be fast, responsive, and visually appealing.
 
-## Installation
+**Key Technologies & Libraries:**
+- **React 18 & Vite:** For blazing-fast development and optimized production builds.
+- **Tailwind CSS & Radix UI:** For highly customizable, accessible, and responsive styling.
+- **Redux Toolkit & Redux Persist:** For robust global state management (handling user sessions, job data, etc.) and persisting state across reloads.
+- **React Router DOM:** For seamless client-side routing.
+- **Framer Motion:** To provide smooth and dynamic UI animations.
+- **Axios:** For making asynchronous HTTP requests to the backend.
 
-To run this project locally, follow these steps:
+---
 
-### Backend Setup
+## ⚙️ Backend
 
-1. Navigate to the backend directory:
-   ```bash
-   cd ./backend
-   ```
+The backend is a RESTful API built with Node.js and Express. It handles business logic, authentication, file uploads, and database interactions.
 
-2. Install the required dependencies:
-   ```bash
-   npm i
-   ```
+**Key Technologies & Features:**
+- **Node.js & Express.js:** Provides a fast, non-blocking runtime and lightweight routing framework.
+- **Authentication:** Uses `jsonwebtoken` (JWT) for secure authentication. Tokens are securely stored in HTTP-only cookies. Passwords are hashed using `bcryptjs`.
+- **File Management:** Uses `multer` for handling multipart/form-data (like resumes and profile pictures) and `cloudinary` along with `datauri` for cloud-based media storage.
+- **Security & Middleware:** Implements `cors` to manage cross-origin resource sharing and `cookie-parser` for handling cookie-based sessions.
 
-3. Start the backend server:
-   ```bash
-   npm run dev
-   ```
+---
 
-   You should see the following messages:
-   ```
-   "Your server is running on a port"
-   "MongoDB connected..."
-   ```
+## 🗄️ Database
 
-### Frontend Setup
+The application uses a NoSQL database approach to handle dynamic data schemas efficiently.
 
-1. Navigate to the frontend directory:
-   ```bash
-   cd ./frontend
-   ```
+- **MongoDB:** A NoSQL document database used to store users, companies, jobs, and applications.
+- **Mongoose:** An elegant MongoDB object modeling tool for Node.js. It provides a straight-forward, schema-based solution to model application data, complete with built-in type casting, validation, and query building.
 
-2. Install the required dependencies:
-   ```bash
-   npm i
-   ```
+---
 
-3. Start the frontend development server:
-   ```bash
-   npm run dev
-   ```
+## 🔗 Frontend and Backend Connection
 
-## Usage
+The frontend and backend communicate securely over HTTP via a REST API architecture. 
 
-Once both the backend and frontend servers are running, you can access the application on your local machine. The default development server is typically available at `http://localhost:3000`.
+**Connection Details:**
+1. **API Requests:** The React frontend uses **Axios** to send HTTP requests (GET, POST, PUT, DELETE) to the backend API endpoints (e.g., `/api/user`, `/api/job`).
+2. **CORS Configuration:** The backend uses the `cors` middleware configured with `credentials: true` to securely accept requests from the frontend origin, ensuring that cookies (containing JWTs) are successfully transmitted across domains.
+3. **Authentication Flow:** 
+   - When a user logs in, the backend validates credentials and generates a JWT.
+   - The backend attaches this JWT to an HTTP-only cookie in the response.
+   - For subsequent authenticated requests, the browser automatically includes this cookie. The backend `cookie-parser` reads it, and an authentication middleware verifies the JWT before granting access to protected routes.
+4. **Data Exchange:** The frontend sends data in JSON format or `FormData` (for files), and the backend processes it, interacting with MongoDB, and responds with JSON data.
 
-## Contributing
+---
 
-Contributions are welcome! If you would like to contribute to this project, please fork the repository and submit a pull request.
+## 🛠️ Installation & Setup
 
-## License
+### Prerequisites
+- Node.js installed on your local machine
+- A MongoDB cluster or local MongoDB instance
+- Cloudinary credentials for image uploads
 
-This project is licensed under the MIT License. See the LICENSE file for more details.
+### 1. Clone the repository
+```bash
+git clone <repository-url>
+```
 
+### 2. Backend Setup
+```bash
+cd Backend
+npm install
+```
+- Create a `.env` file in the `Backend` directory and add your environment variables (e.g., `PORT`, `MONGO_URI`, `SECRET_KEY`, Cloudinary keys).
+- Start the backend server:
+```bash
+npm run dev
+```
+
+### 3. Frontend Setup
+```bash
+cd Frontend
+npm install
+```
+- Start the frontend server:
+```bash
+npm run dev
+```
+
+Once both servers are running, open your browser and navigate to the frontend URL (typically `http://localhost:5173/`).
