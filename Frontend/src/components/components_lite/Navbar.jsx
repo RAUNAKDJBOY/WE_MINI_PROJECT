@@ -75,6 +75,15 @@ const Navbar = () => {
                   <Link to={"/hr/onboarding"} className="px-5 py-2 rounded-full text-sm text-gray-600 hover:text-[#6B3AC2] hover:bg-white hover:shadow-sm transition-all block">Onboarding</Link>
                 </li>
               </>
+            ) : user && user.role === "Student" ? (
+              <>
+                <li>
+                  <Link to={"/Jobs"} className="px-5 py-2 rounded-full text-sm text-gray-600 hover:text-[#6B3AC2] hover:bg-white hover:shadow-sm transition-all block">Jobs</Link>
+                </li>
+                <li>
+                  <Link to={"/Browse"} className="px-5 py-2 rounded-full text-sm text-gray-600 hover:text-[#6B3AC2] hover:bg-white hover:shadow-sm transition-all block">Browse</Link>
+                </li>
+              </>
             ) : (
               <>
                 <li className="px-4 py-2 text-sm text-gray-400 italic cursor-default">Explore NH-44</li>
