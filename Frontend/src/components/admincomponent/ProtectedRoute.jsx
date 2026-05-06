@@ -1,4 +1,4 @@
- 
+
 import { useEffect } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -8,16 +8,16 @@ const ProtectedRoute = ({ children }) => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!user || user.role !== "Recruiter") {
-      navigate("/");  
+    if (!user || (user.role !== "Recruiter" && user.role !== "HR")) {
+      navigate("/");
     }
-  }, [user, navigate]);   
- 
-  if (!user || user.role !== "Recruiter") {
-    return null;   
+  }, [user, navigate]);
+
+  if (!user || (user.role !== "Recruiter" && user.role !== "HR")) {
+    return null;
   }
 
-  return <>{children}</>;   
+  return <>{children}</>;
 };
 
 export default ProtectedRoute;

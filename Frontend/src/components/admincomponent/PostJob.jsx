@@ -32,21 +32,12 @@ const PostJob = () => {
     jobType: "",
     experience: "",
     position: 0,
-    companyId: "",
   });
   const navigate = useNavigate();
-  const { companies } = useSelector((store) => store.company);
   const changeEventHandler = (e) => {
     setInput({ ...input, [e.target.name]: e.target.value });
   };
   const [loading, setLoading] = useState(false);
-
-  const selectChangeHandler = (value) => {
-    const selectedCompany = companies.find(
-      (company) => company.name.toLowerCase() === value
-    );
-    setInput({ ...input, companyId: selectedCompany._id });
-  };
 
   const submitHandler = async (e) => {
     e.preventDefault();
@@ -71,7 +62,7 @@ const PostJob = () => {
       } else {
         toast.error("An unexpected error occurred");
       }
-      
+
     } finally {
       setLoading(false);
     }
@@ -174,28 +165,6 @@ const PostJob = () => {
                 onChange={changeEventHandler}
               />
             </div>
-
-            <div>
-              {companies.length > 0 && (
-                <Select onValueChange={selectChangeHandler}>
-                  <SelectTrigger className="w-[180px]">
-                    <SelectValue placeholder="Select a Company" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup>
-                      {companies.map((company) => (
-                        <SelectItem
-                          key={company._id}
-                          value={company.name.toLowerCase()}
-                        >
-                          {company.name}
-                        </SelectItem>
-                      ))}
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
-              )}
-            </div>
           </div>
           <div className="flex items-center justify-center mt-5">
             {loading ? (
@@ -212,11 +181,6 @@ const PostJob = () => {
               </Button>
             )}
           </div>
-          {companies.length === 0 && (
-            <p className="text-sm font-bold my-3 text-center text-red-600">
-              *Please register a company to post jobs.*
-            </p>
-          )}
         </form>
       </div>
     </div>

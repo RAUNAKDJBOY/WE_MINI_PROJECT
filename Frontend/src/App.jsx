@@ -18,6 +18,15 @@ import PostJob from "./components/admincomponent/PostJob";
 import Applicants from "./components/admincomponent/Applicants";
 import ProtectedRoute from "./components/admincomponent/ProtectedRoute";
 import Creator from "./components/creator/Creator.jsx";
+import HRDashboard from "./components/admincomponent/HRDashboard";
+import MentalHealthReport from "./components/admincomponent/MentalHealthReport";
+import OnboardingDashboard from "./components/admincomponent/OnboardingDashboard";
+import CreateAnnouncement from "./components/admincomponent/CreateAnnouncement";
+
+const EmployeeStats = React.lazy(() => import('./components/admincomponent/EmployeeStats'));
+
+import StudentDashboard from "./components/student/StudentDashboard";
+import StudentProtectedRoute from "./components/student/StudentProtectedRoute";
 
 const appRouter = createBrowserRouter([
   { path: "/", element: <Home /> },
@@ -36,6 +45,14 @@ const appRouter = createBrowserRouter([
   {
     path: "/Profile",
     element: <Profile />,
+  },
+  {
+    path: "/student/dashboard",
+    element: (
+      <StudentProtectedRoute>
+        <StudentDashboard />
+      </StudentProtectedRoute>
+    ),
   },
   {
     path: "/PrivacyPolicy",
@@ -58,8 +75,8 @@ const appRouter = createBrowserRouter([
     element: <Browse />,
   },
   {
-    path:"/Creator",
-    element: <Creator/>
+    path: "/Creator",
+    element: <Creator />
   },
 
   // /admin
@@ -110,6 +127,48 @@ const appRouter = createBrowserRouter([
     element: (
       <ProtectedRoute>
         <Applicants />
+      </ProtectedRoute>
+    ),
+  },
+  {
+    path: "/hr/dashboard",
+    element: (
+      <ProtectedRoute>
+        <HRDashboard />
+      </ProtectedRoute>
+    ),
+  },
+  {
+    path: "/hr/mental-health",
+    element: (
+      <ProtectedRoute>
+        <MentalHealthReport />
+      </ProtectedRoute>
+    ),
+  },
+  {
+    path: "/hr/onboarding",
+    element: (
+      <ProtectedRoute>
+        <OnboardingDashboard />
+      </ProtectedRoute>
+    ),
+  },
+  {
+    path: "/hr/stats",
+    element: (
+      <ProtectedRoute>
+        <React.Suspense fallback={<>Loading...</>}>
+          <EmployeeStats />
+        </React.Suspense>
+      </ProtectedRoute>
+    ),
+  },
+  {
+    path: "/hr/create-announcement",
+    element: (
+      <ProtectedRoute>
+        <CreateAnnouncement />
       </ProtectedRoute>
     ),
   },

@@ -169,6 +169,17 @@ const Register = () => {
                 />
                 <Label htmlFor="r2">Recruiter</Label>
               </div>
+              <div className="flex items-center space-x-2">
+                <Input
+                  type="radio"
+                  name="role"
+                  value="HR"
+                  checked={input.role === "HR"}
+                  onChange={changeEventHandler}
+                  className="cursor-pointer"
+                />
+                <Label htmlFor="r3">HR</Label>
+              </div>
             </RadioGroup>
           </div>
           <div className="flex items-center gap-2">

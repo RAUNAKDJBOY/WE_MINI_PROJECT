@@ -2,29 +2,29 @@ import React, { useEffect, useState } from "react";
 import Navbar from "../components_lite/Navbar";
 import { Label } from "../ui/label";
 import { Input } from "../ui/input";
-import { Navigate, useNavigate } from "react-router-dom";
-import { RadioGroup } from "../ui/radio-group";
-import { Link } from "react-router-dom";
+import { Button } from "../ui/button";
+import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "../ui/card";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { toast } from "sonner";
 import { USER_API_ENDPOINT } from "@/utils/data.js";
 import { useDispatch, useSelector } from "react-redux";
 import { setLoading, setUser } from "@/redux/authSlice";
+import { Loader2 } from "lucide-react";
 
 const Login = () => {
   const [input, setInput] = useState({
     email: "",
-    password: "", 
+    password: "",
     role: "",
   });
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { loading, user } = useSelector((store) => store.auth);
+
   const changeEventHandler = (e) => {
     setInput({ ...input, [e.target.name]: e.target.value });
-  };
-  const ChangeFilehandler = (e) => {
-    setInput({ ...input, file: e.target.files?.[0] });
   };
 
   const submitHandler = async (e) => {
@@ -38,11 +38,10 @@ const Login = () => {
       });
       if (res.data.success) {
         dispatch(setUser(res.data.user));
-        navigate("/");
         toast.success(res.data.message);
       }
     } catch (error) {
-      toast.error("Login failed");
+      toast.error(error.response?.data?.message || "Login failed");
     } finally {
       dispatch(setLoading(false)); // End loading
     }
@@ -50,96 +49,93 @@ const Login = () => {
 
   useEffect(() => {
     if (user) {
-      navigate("/");
+      if (user.role === "Recruiter") {
+        navigate("/admin/jobs");
+      } else if (user.role === "HR") {
+        navigate("/hr/dashboard");
+      } else if (user.role === "Student") {
+        navigate("/student/dashboard");
+      } else {
+        navigate("/");
+      }
     }
-  }, []);
+  }, [user, navigate]);
 
   return (
-    <div>
-      <Navbar></Navbar>
-      <div className="flex items-center justify-center max-w-7xl mx-auto">
-        <form
-          onSubmit={submitHandler}
-          className="w-1/2 border border-gray-500 rounded-md p-4 my-10"
-        >
-          <h1 className="font-bold text-xl mb-5 text-center text-blue-600">
-            Login
-          </h1>
-          <div className="my-2">
-            <Label>Email</Label>
-            <Input
-              type="email"
-              value={input.email}
-              name="email"
-              onChange={changeEventHandler}
-              placeholder="johndoe@gmail.com"
-            ></Input>
-          </div>
-          <div className="my-2">
-            <Label>Password</Label>
-            <Input
-              type="password"
-              value={input.password}
-              name="password"
-              onChange={changeEventHandler}
-              placeholder="********"
-            ></Input>
-          </div>
-           
-
-          <div className="flex items-center justify-between">
-            <RadioGroup className="flex items-center gap-4 my-5 ">
-              <div className="flex items-center space-x-2">
+    <div className="bg-gray-50 min-h-screen">
+      <Navbar />
+      <div className="flex items-center justify-center pt-20 px-4">
+        <Card className="w-full max-w-md shadow-xl border-gray-100 bg-white/90 backdrop-blur-sm">
+          <CardHeader className="space-y-1 text-center">
+            <CardTitle className="text-2xl font-bold text-gray-900">Welcome back</CardTitle>
+            <CardDescription>
+              Enter your credentials to access the NH-44 Portal
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={submitHandler} className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="email">Email</Label>
                 <Input
-                  type="radio"
-                  name="role"
-                  value="Student"
-                  checked={input.role === "Student"}
+                  id="email"
+                  type="email"
+                  value={input.email}
+                  name="email"
                   onChange={changeEventHandler}
-                  className="cursor-pointer"
+                  placeholder="name@example.com"
+                  className="bg-gray-50 border-gray-200 focus:bg-white transition-all"
+                  required
                 />
-                <Label htmlFor="r1">Student</Label>
               </div>
-              <div className="flex items-center space-x-2">
+              <div className="space-y-2">
+                <Label htmlFor="password">Password</Label>
                 <Input
-                  type="radio"
-                  name="role"
-                  value="Recruiter"
-                  checked={input.role === "Recruiter"}
+                  id="password"
+                  type="password"
+                  value={input.password}
+                  name="password"
                   onChange={changeEventHandler}
-                  className="cursor-pointer"
+                  placeholder="••••••••"
+                  className="bg-gray-50 border-gray-200 focus:bg-white transition-all"
+                  required
                 />
-                <Label htmlFor="r2">Recruiter</Label>
               </div>
-            </RadioGroup>
-          </div>
 
-          {loading ? (
-            <div className="flex items-center justify-center my-10">
-              <div className="spinner-border text-blue-600" role="status">
-                <span className="sr-only">Loading...</span>
+              <div className="space-y-2 pt-2">
+                <Label>Select Role</Label>
+                <RadioGroup
+                  onValueChange={(value) => setInput({ ...input, role: value })}
+                  className="grid grid-cols-3 gap-4"
+                >
+                  <div className="flex items-center space-x-2 border rounded-lg p-3 cursor-pointer hover:bg-gray-50 transition-colors">
+                    <RadioGroupItem value="Student" id="r1" />
+                    <Label htmlFor="r1" className="cursor-pointer flex-1">Student</Label>
+                  </div>
+                  <div className="flex items-center space-x-2 border rounded-lg p-3 cursor-pointer hover:bg-gray-50 transition-colors">
+                    <RadioGroupItem value="Recruiter" id="r2" />
+                    <Label htmlFor="r2" className="cursor-pointer flex-1">Recruiter</Label>
+                  </div>
+                  <div className="flex items-center space-x-2 border rounded-lg p-3 cursor-pointer hover:bg-gray-50 transition-colors">
+                    <RadioGroupItem value="HR" id="r3" />
+                    <Label htmlFor="r3" className="cursor-pointer flex-1">HR</Label>
+                  </div>
+                </RadioGroup>
               </div>
-            </div>
-          ) : (
-            <button
-              type="submit"
-              className="w-3/4 py-3 my-3 text-white flex items-center justify-center max-w-7xl mx-auto bg-blue-600 hover:bg-blue-800/90 rounded-md"
-            >
-              Login
-            </button>
-          )}
 
-          <div className=" ">
-            <p className="text-gray-700  text-center my-2">
-              Create new Account{" "}
-              <Link to="/register" className="text-blue-700">
-                <button className=" w-1/2 py-3 my-3 text-white flex items-center justify-center max-w-7xl mx-auto bg-green-600 hover:bg-green-800/90 rounded-md">
-                  Register
-                </button>
-              </Link>
-            </p>
-          </div>
-        </form>
+              {loading ? (
+                <Button disabled className="w-full bg-[#6B3AC2]">
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Please wait
+                </Button>
+              ) : (
+                <Button type="submit" className="w-full bg-[#6B3AC2] hover:bg-[#5b30a6] text-white">
+                  Login
+                </Button>
+              )}
+            </form>
+          </CardContent>
+          {/* Removed the "Create new Account" section as requested */}
+        </Card>
       </div>
     </div>
   );

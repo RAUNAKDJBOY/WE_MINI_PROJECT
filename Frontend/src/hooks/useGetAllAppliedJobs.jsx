@@ -12,12 +12,13 @@ const useGetAppliedJobs = () => {
         const res = await axios.get(`${APPLICATION_API_ENDPOINT}/get`, {
           withCredentials: true,
         });
-        console.log("API Response:", res.data);
+        console.log("useGetAllAppliedJobs: API Response:", res.data); // DEBUG LOG
         if (res.data.success) {
+          console.log("useGetAllAppliedJobs: Dispatching setAllAppliedJobs", res.data.application); // DEBUG LOG
           dispatch(setAllAppliedJobs(res.data.application));
         }
       } catch (error) {
-        console.error(error);
+        console.error("useGetAllAppliedJobs: Error", error); // DEBUG LOG
       }
     };
     fetchAppliedJobs();
