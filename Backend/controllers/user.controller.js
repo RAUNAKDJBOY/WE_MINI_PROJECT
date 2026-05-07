@@ -138,7 +138,7 @@ export const login = async (req, res) => {
       .cookie("token", token, {
         maxAge: 24 * 60 * 60 * 1000,
         httpOnly: true,
-        sameSite: "Strict",
+        sameSite: "lax",
       })
       .json({
         message: `Welcome back ${user.fullname}`,
@@ -157,7 +157,7 @@ export const login = async (req, res) => {
 export const logout = async (req, res) => {
   try {
     console.log("Logout API called");
-    return res.status(200).cookie("token", "", { maxAge: 0, httpOnly: true, sameSite: "Strict" }).json({
+    return res.status(200).cookie("token", "", { maxAge: 0, httpOnly: true, sameSite: "lax" }).json({
       message: "Logged out successfully",
       success: true,
     });
